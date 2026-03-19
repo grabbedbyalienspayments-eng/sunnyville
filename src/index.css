@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   SUNNYVILLE — Premium Motion & Design System
+   Fonts loaded via <link> in index.html (faster)
+───────────────────────────────────────────── */
+
+/* ── Scroll Reveal System ── */
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal="up"]    { transform: translateY(56px); }
+[data-reveal="fade"]  { transform: translateY(18px); }
+[data-reveal="left"]  { transform: translateX(-56px); }
+[data-reveal="right"] { transform: translateX(56px); }
+[data-reveal="scale"] { transform: scale(0.90) translateY(28px); }
+[data-reveal="scale-soft"] { transform: scale(0.96) translateY(16px); }
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger delays */
+[data-delay="0"]   { transition-delay: 0ms; }
+[data-delay="80"]  { transition-delay: 80ms; }
+[data-delay="150"] { transition-delay: 150ms; }
+[data-delay="220"] { transition-delay: 220ms; }
+[data-delay="300"] { transition-delay: 300ms; }
+[data-delay="380"] { transition-delay: 380ms; }
+[data-delay="460"] { transition-delay: 460ms; }
+[data-delay="540"] { transition-delay: 540ms; }
+[data-delay="620"] { transition-delay: 620ms; }
+[data-delay="700"] { transition-delay: 700ms; }
+[data-delay="800"] { transition-delay: 800ms; }
+
+/* ── Organic Blob Shape ── */
+@keyframes blobMorph {
+  0%   { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  33%  { border-radius: 40% 60% 55% 45% / 45% 65% 35% 55%; }
+  66%  { border-radius: 55% 45% 40% 60% / 30% 70% 60% 40%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+.blob-organic {
+  animation: blobMorph 12s ease-in-out infinite;
+}
+.blob-organic-alt {
+  border-radius: 40% 60% 55% 45% / 45% 65% 35% 55%;
+  animation: blobMorph 14s ease-in-out infinite reverse;
+}
+
+/* ── Float Micro-motion ── */
+@keyframes floatA {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-14px) rotate(1deg); }
+}
+@keyframes floatB {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50%       { transform: translateY(-10px) rotate(0.5deg); }
+}
+@keyframes floatC {
+  0%, 100% { transform: translateY(0px) rotate(2deg); }
+  50%       { transform: translateY(-18px) rotate(0deg); }
+}
+.float-a { animation: floatA 6s ease-in-out infinite; }
+.float-b { animation: floatB 8s ease-in-out infinite; animation-delay: -3s; }
+.float-c { animation: floatC 5s ease-in-out infinite; animation-delay: -1.5s; }
+
+/* ── Glow Pulse ── */
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.15); }
+}
+.glow-pulse { animation: glowPulse 4s ease-in-out infinite; }
+.glow-pulse-slow { animation: glowPulse 7s ease-in-out infinite; }
+
+/* ── Hero Cinematic Zoom ── */
+@keyframes heroZoom {
+  0%   { transform: scale(1.0); }
+  100% { transform: scale(1.10); }
+}
+.hero-zoom-bg { animation: heroZoom 24s ease-in-out infinite alternate; }
+
+/* ── Text Mask Reveal ── */
+@keyframes maskReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+.text-mask-reveal { animation: maskReveal 1.2s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+
+/* ── Scroll Dot Animation ── */
+@keyframes scrollDot {
+  0%, 100% { transform: translateY(0);    opacity: 1; }
+  80%       { transform: translateY(16px); opacity: 0; }
+}
+.scroll-dot { animation: scrollDot 2.2s ease-in-out infinite; }
+
+/* ── Image Hover Zoom Container ── */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.06);
+}
+
+/* ── Premium Card Lift ── */
+.card-lift {
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s ease;
+  will-change: transform;
+}
+.card-lift:hover {
+  transform: translateY(-10px);
+}
+
+/* ── Section Arc — elevated card top edge ── */
+.section-arc {
+  position: relative;
+  z-index: 1;
+  border-radius: 48px 48px 0 0;
+  margin-top: -48px;
+}
+.section-arc-light {
+  position: relative;
+  z-index: 1;
+  border-radius: 48px 48px 0 0;
+  margin-top: -48px;
+  background: #FEFCF7;
+}
+
+/* ── Subtle Grain Texture overlay ── */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+}
+
+/* ── Line Highlight on Hover ── */
+.link-underline {
+  background-image: linear-gradient(#F5B800, #F5B800);
+  background-size: 0 2px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.4s ease;
+}
+.link-underline:hover { background-size: 100% 2px; }
+
+/* ── Shimmer Effect ── */
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position:  200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #F5B800 0%, #FFD84D 40%, #F5B800 60%, #E8A800 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ── Number Counter Decoration ── */
+.section-number {
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  font-size: clamp(120px, 14vw, 220px);
+  line-height: 0.85;
+  color: currentColor;
+  opacity: 0.04;
+  user-select: none;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* ── Mobile preservations ── */
+@media (max-width: 768px) {
+  .section-arc,
+  .section-arc-light {
+    border-radius: 28px 28px 0 0;
+    margin-top: -28px;
+  }
+  [data-reveal="left"],
+  [data-reveal="right"] {
+    transform: translateY(32px);
+  }
+}
